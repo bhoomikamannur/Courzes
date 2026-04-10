@@ -1,0 +1,9 @@
+<header class="topbar">
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="topbar-title"><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Courzes' %></span>
+  <div class="topbar-right">
+    <span class="topbar-user"><%= user ? user.displayName || user.username : '' %></span>
+  </div>
+</header>

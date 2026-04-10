@@ -1,0 +1,68 @@
+[
+  {
+    "id": "seed-001",
+    "title": "Cloud Computing",
+    "code": "CS401",
+    "professor": "Dr. Ramesh Kumar",
+    "branch": "CSE",
+    "semester": "7",
+    "credits": 4,
+    "details": "Introduction to cloud computing paradigms, IaaS, PaaS and SaaS models, virtualization, containerization, and deployment on platforms like IBM Cloud and AWS.",
+    "status": "ongoing"
+  },
+  {
+    "id": "seed-002",
+    "title": "Machine Learning",
+    "code": "CS402",
+    "professor": "Dr. Priya Nair",
+    "branch": "CSE",
+    "semester": "7",
+    "credits": 4,
+    "details": "Supervised and unsupervised learning algorithms, neural networks, model evaluation, feature engineering, and applications in real-world datasets.",
+    "status": "ongoing"
+  },
+  {
+    "id": "seed-003",
+    "title": "Database Management Systems",
+    "code": "CS301",
+    "professor": "Prof. Anand Pillai",
+    "branch": "CSE",
+    "semester": "5",
+    "credits": 3,
+    "details": "Relational databases, SQL, normalization, transactions, indexing, and introduction to NoSQL databases.",
+    "status": "completed"
+  },
+  {
+    "id": "seed-004",
+    "title": "Operating Systems",
+    "code": "CS302",
+    "professor": "Dr. Meena Iyer",
+    "branch": "CSE",
+    "semester": "5",
+    "credits": 4,
+    "details": "Process management, memory management, file systems, synchronization, deadlocks, and scheduling algorithms.",
+    "status": "completed"
+  },
+  {
+    "id": "seed-005",
+    "title": "Computer Networks",
+    "code": "CS403",
+    "professor": "Prof. Suresh Babu",
+    "branch": "CSE",
+    "semester": "7",
+    "credits": 3,
+    "details": "OSI model, TCP/IP stack, routing protocols, network security, wireless networks, and socket programming.",
+    "status": "enroll"
+  },
+  {
+    "id": "seed-006",
+    "title": "Software Engineering",
+    "code": "CS303",
+    "professor": "Dr. Lakshmi Devi",
+    "branch": "CSE",
+    "semester": "6",
+    "credits": 3,
+    "details": "SDLC models, agile methodologies, requirement engineering, testing strategies, and project management.",
+    "status": "completed"
+  }
+]

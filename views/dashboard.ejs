@@ -1,0 +1,55 @@
+<%- include('partials/head', { pageTitle: 'Dashboard' }) %>
+<%- include('partials/sidenav', { enrolled, activePage: 'dashboard' }) %>
+<%- include('partials/topbar', { pageTitle: 'Dashboard' }) %>
+
+<main class="main-content">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Enrolled Courses</h1>
+      <p class="page-subtitle">Courses you are currently taking</p>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search courses…" />
+    </div>
+  </div>
+
+  <% if (success && success.length > 0) { %>
+    <div class="alert alert-success"><%= success[0] %></div>
+  <% } %>
+
+  <% if (enrolled.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">◈</div>
+      <h3>No enrolled courses yet</h3>
+      <p>Go to All Courses and set a course status to <strong>Ongoing</strong> to see it here.</p>
+      <a href="/courses" class="btn btn-primary">Go to All Courses</a>
+    </div>
+  <% } else { %>
+    <div class="course-grid" id="courseGrid">
+      <% enrolled.forEach(course => { %>
+        <div class="course-card" data-title="<%= course.title.toLowerCase() %>" data-id="<%= course.id %>">
+          <div class="course-card-header">
+            <span class="course-code"><%= course.code %></span>
+            <span class="status-badge status-<%= course.status %>"><%= course.status %></span>
+          </div>
+          <h3 class="course-title"><%= course.title %></h3>
+          <div class="course-meta">
+            <span>👤 <%= course.professor || '—' %></span>
+            <span>📅 Sem <%= course.semester %></span>
+            <span>⭐ <%= course.credits %> credits</span>
+          </div>
+          <p class="course-details-preview"><%= course.details ? course.details.substring(0, 100) + (course.details.length > 100 ? '…' : '') : '' %></p>
+          <button class="btn btn-outline btn-sm view-btn" data-id="<%= course.id %>">View Details</button>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<!-- Course Detail Modal -->
+<%- include('partials/course-modal') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/courses.js"></script>
+</body>
+</html>

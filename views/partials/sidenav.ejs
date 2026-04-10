@@ -1,0 +1,47 @@
+<nav class="sidenav" id="sidenav">
+  <div class="sidenav-header">
+    <span class="logo-text">Courzes</span>
+    <button class="sidenav-close" id="sidenavClose" aria-label="Close menu">✕</button>
+  </div>
+
+  <ul class="sidenav-links">
+    <li>
+      <a href="/dashboard" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>">
+        <span class="nav-icon">⬡</span> Dashboard
+      </a>
+    </li>
+
+    <li class="nav-expandable">
+      <button class="nav-link nav-expand-btn" id="enrolledToggle">
+        <span class="nav-icon">◈</span> Enrolled Courses
+        <span class="expand-arrow">▾</span>
+      </button>
+      <ul class="nav-sub" id="enrolledSub">
+        <% if (typeof enrolled !== 'undefined' && enrolled.length > 0) { %>
+          <% enrolled.forEach(c => { %>
+            <li><a href="/courses" class="nav-sub-link">· <%= c.title %></a></li>
+          <% }) %>
+        <% } else { %>
+          <li class="nav-sub-empty">No enrolled courses</li>
+        <% } %>
+      </ul>
+    </li>
+
+    <li>
+      <a href="/courses" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'courses' ? 'active' : '' %>">
+        <span class="nav-icon">◫</span> All Courses
+      </a>
+    </li>
+
+    <li>
+      <a href="/profile" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'profile' ? 'active' : '' %>">
+        <span class="nav-icon">◯</span> Profile
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidenav-footer">
+    <a href="/logout" class="logout-btn">Sign Out</a>
+  </div>
+</nav>
+<div class="sidenav-overlay" id="sidenavOverlay"></div>

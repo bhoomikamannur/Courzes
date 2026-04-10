@@ -1,0 +1,60 @@
+<%- include('partials/head', { pageTitle: 'All Courses' }) %>
+<%- include('partials/sidenav', { enrolled: courses.filter(c => c.status === 'ongoing'), activePage: 'courses' }) %>
+<%- include('partials/topbar', { pageTitle: 'All Courses' }) %>
+
+<main class="main-content">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">All Courses</h1>
+      <p class="page-subtitle"><%= courses.length %> course<%= courses.length !== 1 ? 's' : '' %> in your list</p>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search courses…" />
+    </div>
+  </div>
+
+  <% if (success && success.length > 0) { %>
+    <div class="alert alert-success"><%= success[0] %></div>
+  <% } %>
+
+  <% if (courses.length === 0) { %>
+    <div class="empty-state">
+      <div class="empty-icon">◫</div>
+      <h3>No courses yet</h3>
+      <p>Add your first course using the button below.</p>
+    </div>
+  <% } else { %>
+    <div class="course-grid" id="courseGrid">
+      <% courses.forEach(course => { %>
+        <div class="course-card" data-title="<%= course.title.toLowerCase() %>" data-id="<%= course.id %>">
+          <div class="course-card-header">
+            <span class="course-code"><%= course.code %></span>
+            <span class="status-badge status-<%= course.status %>"><%= course.status %></span>
+          </div>
+          <h3 class="course-title"><%= course.title %></h3>
+          <div class="course-meta">
+            <span>👤 <%= course.professor || '—' %></span>
+            <span>📅 Sem <%= course.semester %></span>
+            <span>⭐ <%= course.credits %> credits</span>
+          </div>
+          <p class="course-details-preview"><%= course.details ? course.details.substring(0, 90) + (course.details.length > 90 ? '…' : '') : '' %></p>
+          <div class="course-card-actions">
+            <button class="btn btn-outline btn-sm view-btn" data-id="<%= course.id %>">View</button>
+            <button class="btn btn-outline btn-sm edit-btn" data-id="<%= course.id %>">Edit</button>
+            <button class="btn btn-danger-outline btn-sm delete-btn" data-id="<%= course.id %>">Delete</button>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <!-- Floating Add Button -->
+  <button class="fab" id="addCourseBtn" aria-label="Add course">+</button>
+</main>
+
+<%- include('partials/course-modal') %>
+
+<script src="/js/main.js"></script>
+<script src="/js/courses.js"></script>
+</body>
+</html>

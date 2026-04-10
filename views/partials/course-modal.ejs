@@ -1,0 +1,84 @@
+<!-- View/Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <button class="modal-close" id="detailClose">✕</button>
+    <div class="modal-body" id="detailBody">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Course Modal -->
+<div class="modal-overlay" id="courseFormModal">
+  <div class="modal">
+    <button class="modal-close" id="formClose">✕</button>
+    <h2 class="modal-title" id="formTitle">Add Course</h2>
+    <form id="courseForm" class="course-form">
+      <input type="hidden" id="courseId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Course Title *</label>
+          <input type="text" id="fTitle" name="title" required placeholder="e.g. Cloud Computing" />
+        </div>
+        <div class="form-group">
+          <label>Course Code *</label>
+          <input type="text" id="fCode" name="code" required placeholder="e.g. CS401" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Professor</label>
+          <input type="text" id="fProfessor" name="professor" placeholder="Dr. Name" />
+        </div>
+        <div class="form-group">
+          <label>Branch</label>
+          <input type="text" id="fBranch" name="branch" placeholder="CSE" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Semester</label>
+          <select id="fSemester" name="semester">
+            <option value="">Select</option>
+            <% for(let i=1; i<=8; i++) { %>
+              <option value="<%= i %>"><%= i %></option>
+            <% } %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Credits</label>
+          <input type="number" id="fCredits" name="credits" min="1" max="6" placeholder="4" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Enroll Status</label>
+        <div class="status-toggle-group" id="statusToggleGroup">
+          <button type="button" class="status-toggle-btn" data-value="enroll">Enroll</button>
+          <button type="button" class="status-toggle-btn" data-value="ongoing">Ongoing</button>
+          <button type="button" class="status-toggle-btn" data-value="completed">Completed</button>
+        </div>
+        <input type="hidden" id="fStatus" name="status" value="enroll" />
+      </div>
+      <div class="form-group">
+        <label>Details</label>
+        <textarea id="fDetails" name="details" rows="4" placeholder="Course description, topics covered…"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="formCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="formSubmit">Add Course</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal modal-sm">
+    <h2 class="modal-title">Delete Course?</h2>
+    <p class="modal-text">This will remove the course from your list. This cannot be undone.</p>
+    <div class="form-actions">
+      <button class="btn btn-ghost" id="deleteCancelBtn">Cancel</button>
+      <button class="btn btn-danger" id="deleteConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>

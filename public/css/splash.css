@@ -1,0 +1,74 @@
+/* Splash screen styles */
+.splash {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(108,140,255,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 25%, rgba(62,207,142,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(245,166,35,0.05) 0%, transparent 40%);
+  z-index: 0;
+}
+
+/* Animated grid dots */
+.splash-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: splashFadeIn 0.8s ease both;
+}
+
+@keyframes splashFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.splash-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+  animation: splashLogoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+@keyframes splashLogoIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.splash-tagline {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  animation: splashFadeIn 0.8s ease 0.35s both;
+}
+
+.splash-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  animation: splashFadeIn 0.8s ease 0.5s both;
+}
+
+.splash-actions .btn {
+  padding: 12px 32px;
+  font-size: 15px;
+}

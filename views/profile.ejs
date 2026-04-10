@@ -1,0 +1,101 @@
+<%- include('partials/head', { pageTitle: 'Profile' }) %>
+<%- include('partials/sidenav', { enrolled: [], activePage: 'profile' }) %>
+<%- include('partials/topbar', { pageTitle: 'Profile' }) %>
+
+<main class="main-content">
+  <div class="page-header">
+    <h1 class="page-title">Profile</h1>
+  </div>
+
+  <% if (success && success.length > 0) { %>
+    <div class="alert alert-success"><%= success[0] %></div>
+  <% } %>
+  <% if (error && error.length > 0) { %>
+    <div class="alert alert-error"><%= error[0] %></div>
+  <% } %>
+
+  <div class="profile-layout">
+    <!-- Avatar Card -->
+    <div class="profile-avatar-card">
+      <div class="avatar-circle">
+        <% if (user.avatar) { %>
+          <img src="<%= user.avatar %>" alt="Profile picture" class="avatar-img" />
+        <% } else { %>
+          <span class="avatar-initials"><%= (user.displayName || user.username).charAt(0).toUpperCase() %></span>
+        <% } %>
+      </div>
+      <h2 class="profile-name"><%= user.displayName || user.username %></h2>
+      <p class="profile-email"><%= user.email %></p>
+      <div class="profile-chips">
+        <span class="chip"><%= user.branch || 'Branch not set' %></span>
+        <span class="chip">Sem <%= user.semester || '—' %></span>
+      </div>
+      <p class="profile-reg">Reg No: <strong><%= user.registerNumber || '—' %></strong></p>
+    </div>
+
+    <!-- Edit Details Card -->
+    <div class="profile-details-card">
+      <h3 class="card-section-title">Edit Details</h3>
+      <form action="/profile" method="POST" class="profile-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Display Name</label>
+            <input type="text" name="displayName" value="<%= user.displayName || user.username %>" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Register Number</label>
+            <input type="text" name="registerNumber" value="<%= user.registerNumber || '' %>" placeholder="21CS001" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Branch</label>
+            <select name="branch">
+              <% ['CSE','ECE','EEE','MECH','CIVIL','IT','AIDS','AIML'].forEach(b => { %>
+                <option value="<%= b %>" <%= user.branch === b ? 'selected' : '' %>><%= b %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Semester</label>
+            <select name="semester">
+              <% for(let i=1; i<=8; i++) { %>
+                <option value="<%= i %>" <%= user.semester == i ? 'selected' : '' %>>Semester <%= i %></option>
+              <% } %>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+
+      <% if (user.password) { %>
+        <hr class="divider" />
+        <h3 class="card-section-title">Change Password</h3>
+        <form action="/profile/password" method="POST" class="profile-form">
+          <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" name="currentPassword" required placeholder="••••••••" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" name="newPassword" required placeholder="Min 6 chars" />
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input type="password" name="newPassword2" required placeholder="Repeat" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-outline">Update Password</button>
+        </form>
+      <% } %>
+
+      <hr class="divider" />
+      <a href="/logout" class="btn btn-danger btn-full">Sign Out</a>
+    </div>
+  </div>
+</main>
+
+<script src="/js/main.js"></script>
+</body>
+</html>
