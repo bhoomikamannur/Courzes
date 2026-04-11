@@ -11,22 +11,6 @@
       </a>
     </li>
 
-    <li class="nav-expandable">
-      <button class="nav-link nav-expand-btn" id="enrolledToggle">
-        <span class="nav-icon">◈</span> Enrolled Courses
-        <span class="expand-arrow">▾</span>
-      </button>
-      <ul class="nav-sub" id="enrolledSub">
-        <% if (typeof enrolled !== 'undefined' && enrolled.length > 0) { %>
-          <% enrolled.forEach(c => { %>
-            <li><a href="/courses" class="nav-sub-link">· <%= c.title %></a></li>
-          <% }) %>
-        <% } else { %>
-          <li class="nav-sub-empty">No enrolled courses</li>
-        <% } %>
-      </ul>
-    </li>
-
     <li>
       <a href="/courses" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'courses' ? 'active' : '' %>">
         <span class="nav-icon">◫</span> All Courses

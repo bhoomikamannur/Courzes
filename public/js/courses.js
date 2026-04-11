@@ -76,8 +76,12 @@ function renderDetail(course) {
         b.className = 'status-toggle-btn';
         if (b.dataset.value === newStatus) b.classList.add('active-' + newStatus);
       });
-      // Update card in background
-      updateCardStatus(id, newStatus);
+      // Remove card from dashboard if status changed away from "ongoing"
+      if (newStatus !== 'ongoing') {
+        removeCardFromDOM(id);
+      } else {
+        updateCardStatus(id, newStatus);
+      }
     });
   });
 }
